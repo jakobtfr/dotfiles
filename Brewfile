@@ -23,6 +23,7 @@ brew "texlab"
 
 # LaTeX (see nvim plugins.lua: VimTeX + tex-fmt)
 brew "tex-fmt"
+brew "utftex" # render-markdown.nvim LaTeX math
 cask "mactex-no-gui"
 cask "skim"
 

@@ -34,6 +34,7 @@ vim.pack.add({
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/nvim-telescope/telescope.nvim",
 	"https://github.com/christoomey/vim-tmux-navigator",
+	"https://github.com/MeanderingProgrammer/render-markdown.nvim",
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 }, { confirm = false, load = true })
 
@@ -124,6 +125,10 @@ vim.keymap.set("n", "<leader>fl", builtin.live_grep, { desc = "live grep" })
 vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
 vim.keymap.set("n", "<leader>ws", builtin.lsp_dynamic_workspace_symbols, { desc = "workspace symbols" })
 
+-- Markdown -------------------------------------------------------------------
+
+require("render-markdown").setup({})
+
 -- Pane navigation (tmux / herdr) ---------------------------------------------
 
 -- Inside herdr (not tmux): move between Vim windows, then hand off to herdr at
@@ -160,6 +165,8 @@ local ts_languages = {
 	"markdown",
 	"markdown_inline",
 	"bibtex",
+	"html",
+	"latex",
 }
 if #vim.api.nvim_list_uis() > 0 then
 	require("nvim-treesitter").install(ts_languages)
