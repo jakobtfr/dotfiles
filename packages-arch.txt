@@ -55,6 +55,7 @@ btop
 # Apps
 firefox
 ente-auth-bin
+bitwarden
 
 # System
 pacman-contrib

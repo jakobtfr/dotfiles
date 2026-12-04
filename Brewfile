@@ -29,6 +29,7 @@ cask "skim"
 
 # CLI
 brew "gh"
+brew "openssh" # 10.6+ for ssh-mldsa44-ed25519 keys; macOS ships an older one
 brew "ripgrep"
 brew "jq"
 brew "fd"
@@ -45,6 +46,7 @@ cask "aerospace"
 cask "font-jetbrains-mono"
 cask "codex"
 cask "firefox"
+cask "bitwarden" # also the SSH agent (~/.ssh/config IdentityAgent)
 cask "slack"
 cask "spotify"
 cask "anki"
