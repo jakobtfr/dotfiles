@@ -81,6 +81,7 @@ mako
 cliphist
 playerctl
 pipewire-pulse
+pipewire-alsa
 wireplumber
 
 # Fonts
