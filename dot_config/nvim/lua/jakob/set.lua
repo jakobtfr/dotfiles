@@ -7,10 +7,8 @@ vim.opt.softtabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.expandtab = true
 
-vim.opt.wrap = true -- soft-wrap long lines so the whole line stays visible
-vim.opt.linebreak = true -- wrap at word boundaries instead of mid-word
-vim.opt.breakindent = true -- wrapped rows keep the line's indent
-vim.opt.sidescrolloff = 8 -- horizontal scroll context when wrap is off
+vim.opt.wrap = false -- one screen row per line; long lines scroll horizontally
+vim.opt.sidescrolloff = 8 -- horizontal scroll context
 
 -- j/k keep moving by real buffer lines (default). Use gj/gk for wrapped screen lines.
 
