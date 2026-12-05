@@ -127,7 +127,13 @@ vim.keymap.set("n", "<leader>ws", builtin.lsp_dynamic_workspace_symbols, { desc 
 
 -- Markdown -------------------------------------------------------------------
 
-require("render-markdown").setup({})
+-- Always rendered, cursor line included (no raw/rendered flicker while
+-- scrolling). <leader>mr toggles raw markdown in the current buffer for editing.
+require("render-markdown").setup({
+	render_modes = true,
+	anti_conceal = { enabled = false },
+})
+vim.keymap.set("n", "<leader>mr", require("render-markdown").buf_toggle, { desc = "toggle markdown render" })
 
 -- Pane navigation (tmux / herdr) ---------------------------------------------
 
