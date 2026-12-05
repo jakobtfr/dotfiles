@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
-# Re-runs when herdr updates, so the agent hooks stay current.
+# Re-runs when herdr updates, so the agent hooks and shell completion stay current.
 # herdr: {{ if lookPath "herdr" }}{{ output "herdr" "--version" | trim }}{{ end }}
 set -euo pipefail
 
 command -v herdr >/dev/null || exit 0
 herdr integration install claude
 herdr integration install codex
+
+mkdir -p ~/.local/share/zsh/site-functions
+herdr completion zsh > ~/.local/share/zsh/site-functions/_herdr

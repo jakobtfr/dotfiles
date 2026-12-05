@@ -10,6 +10,11 @@ for file in ~/.config/shell/*.zsh(N.); do
   source "$file"
 done
 
+# Tab completion. Package managers put completion files on fpath themselves;
+# ~/.local/share/zsh/site-functions holds ones generated for manually installed tools.
+fpath=(~/.local/share/zsh/site-functions $fpath)
+autoload -Uz compinit && compinit
+
 {{ if eq .chezmoi.os "darwin" -}}
 p10k_dir=$HOMEBREW_PREFIX/share/powerlevel10k
 plugin_dir=$HOMEBREW_PREFIX/share
