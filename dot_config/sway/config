@@ -45,6 +45,10 @@ bindsym Ctrl+Mod1+Mod4+f fullscreen
 bindsym Mod4+Shift+3 exec ~/.local/bin/screenshot full
 bindsym Mod4+Shift+4 exec ~/.local/bin/screenshot region
 bindsym Mod4+Shift+5 exec ~/.local/bin/screenshot window
+# Add Ctrl to copy to the clipboard instead of saving.
+bindsym Mod4+Ctrl+Shift+3 exec ~/.local/bin/screenshot full --clip
+bindsym Mod4+Ctrl+Shift+4 exec ~/.local/bin/screenshot region --clip
+bindsym Mod4+Ctrl+Shift+5 exec ~/.local/bin/screenshot window --clip
 
 # Clipboard history (cliphist) picked via fuzzel.
 bindsym Mod4+Shift+v exec cliphist list | fuzzel -d | cliphist decode | wl-copy

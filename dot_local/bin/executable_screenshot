@@ -1,26 +1,39 @@
 #!/usr/bin/env bash
-# Screenshot helper for Sway: screenshot [full|region|window]
+# Screenshot helper for Sway: screenshot [full|region|window] [--clip]
+# With --clip the image is copied to the clipboard instead of saved.
 set -euo pipefail
 
 mode=${1:-full}
-dir="$HOME/Pictures/Screenshots"
-out="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
-mkdir -p "$dir"
+if [[ ${2:-} == --clip ]]; then
+    out=-
+else
+    dir="$HOME/Pictures/Screenshots"
+    out="$dir/$(date +%Y-%m-%d_%H-%M-%S).png"
+    mkdir -p "$dir"
+fi
+
+shot() {
+    if [[ $out == - ]]; then
+        grim "$@" - | wl-copy --type image/png
+    else
+        grim "$@" "$out"
+    fi
+}
 
 case $mode in
-    full) grim "$out" ;;
+    full) shot ;;
     region)
         geom=$(slurp) || exit 1
-        grim -g "$geom" "$out"
+        shot -g "$geom"
         ;;
     window)
         rect=$(swaymsg -t get_tree -r |
             jq -r '.. | objects | select(.focused? == true) | .rect | "\(.x),\(.y) \(.width)x\(.height)"' |
             head -n1)
-        grim -g "$rect" "$out"
+        shot -g "$rect"
         ;;
     *)
-        echo "usage: screenshot [full|region|window]" >&2
+        echo "usage: screenshot [full|region|window] [--clip]" >&2
         exit 2
         ;;
 esac

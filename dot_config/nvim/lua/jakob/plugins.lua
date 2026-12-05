@@ -34,7 +34,6 @@ vim.pack.add({
 	"https://github.com/nvim-lua/plenary.nvim",
 	"https://github.com/nvim-telescope/telescope.nvim",
 	"https://github.com/christoomey/vim-tmux-navigator",
-	"https://github.com/MeanderingProgrammer/render-markdown.nvim",
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 }, { confirm = false, load = true })
 
@@ -124,19 +123,6 @@ vim.keymap.set("n", "<leader>fg", builtin.git_files, { desc = "find git files" }
 vim.keymap.set("n", "<leader>fl", builtin.live_grep, { desc = "live grep" })
 vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
 vim.keymap.set("n", "<leader>ws", builtin.lsp_dynamic_workspace_symbols, { desc = "workspace symbols" })
-
--- Markdown -------------------------------------------------------------------
-
--- Always rendered, cursor line included (no raw/rendered flicker while
--- scrolling). <leader>mr toggles raw markdown in the current buffer for editing.
-require("render-markdown").setup({
-	render_modes = true,
-	anti_conceal = { enabled = false },
-	-- Rows wider than the window would otherwise be swapped for virtual lines,
-	-- which the plugin always hides on the cursor row (raw table on hover).
-	pipe_table = { wrap = false },
-})
-vim.keymap.set("n", "<leader>mr", require("render-markdown").buf_toggle, { desc = "toggle markdown render" })
 
 -- Pane navigation (tmux / herdr) ---------------------------------------------
 
