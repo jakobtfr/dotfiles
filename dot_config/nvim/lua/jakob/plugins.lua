@@ -132,6 +132,9 @@ vim.keymap.set("n", "<leader>ws", builtin.lsp_dynamic_workspace_symbols, { desc 
 require("render-markdown").setup({
 	render_modes = true,
 	anti_conceal = { enabled = false },
+	-- Rows wider than the window would otherwise be swapped for virtual lines,
+	-- which the plugin always hides on the cursor row (raw table on hover).
+	pipe_table = { wrap = false },
 })
 vim.keymap.set("n", "<leader>mr", require("render-markdown").buf_toggle, { desc = "toggle markdown render" })
 
