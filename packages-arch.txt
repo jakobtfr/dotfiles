@@ -11,6 +11,7 @@ trash-cli
 
 # Editor + terminal + multiplexer
 neovim
+zed
 tree-sitter-cli
 stylua
 biome

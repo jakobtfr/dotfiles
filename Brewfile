@@ -41,6 +41,8 @@ brew "gcc"
 brew "llvm"
 
 cask "ghostty"
+cask "herdr-app"
+cask "zed"
 cask "aerospace"
 cask "font-jetbrains-mono"
 cask "codex"

@@ -1,0 +1,30 @@
+{
+  "auto_install_extensions": {
+    "rose-pine": true
+  },
+  "theme": "Rosé Pine",
+  "vim_mode": true,
+  "ui_font_size": 15,
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 15,
+  "buffer_font_features": {
+    "calt": false,
+    "clig": false,
+    "liga": false
+  },
+  "cursor_blink": false,
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    },
+    "codex-acp": {
+      "type": "registry"
+    },
+    "antigravity-acp": {
+      "type": "registry"
+    },
+    "opencode": {
+      "type": "registry"
+    }
+  }
+}
