@@ -1,4 +1,5 @@
 {
+{{- if eq .chezmoi.os "darwin" }}
   "ssh_connections": [
     {
       "host": "jakob-pc",
@@ -12,6 +13,7 @@
       ]
     }
   ],
+{{- end }}
   "auto_install_extensions": {
     "rose-pine": true
   },

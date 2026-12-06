@@ -1,6 +1,6 @@
 {
   "global": {
-{{ if eq .chezmoi.os "darwin" -}}
+{{- if eq .chezmoi.os "darwin" }}
     "cmd-q": "app.quit",
     "cmd-h": "app.hide",
     "cmd-alt-h": "app.hide_others",
@@ -59,7 +59,7 @@
     "ctrl-7": "space.select:7",
     "ctrl-8": "space.select:8",
     "ctrl-9": "space.select:9",
-{{ else -}}
+{{- else }}
     "ctrl-shift-t": "tab.new",
     "ctrl-shift-w": "tab.close",
     "ctrl-tab": "tab.next",
@@ -111,8 +111,7 @@
     "ctrl-7": "space.select:7",
     "ctrl-8": "space.select:8",
     "ctrl-9": "space.select:9",
-{{ end -}}
-    "ctrl-a d": "window.close",
+{{- end }}
     "ctrl-a c": "tab.new",
     "ctrl-a x": "pane.close",
     "ctrl-a z": "pane.zoom",
@@ -156,7 +155,7 @@
     "ctrl-j": "mod.open:nav-down",
     "ctrl-k": "mod.open:nav-up",
     "ctrl-l": "mod.open:nav-right",
-{{ if eq .chezmoi.os "darwin" -}}
+{{- if eq .chezmoi.os "darwin" }}
     "cmd-f": "terminal.search",
     "cmd-a": "terminal.select_all",
     "cmd-c": "terminal.copy",
@@ -168,11 +167,11 @@
     "cmd-left": "send:\u0001",
     "cmd-right": "send:\u0005",
     "cmd-backspace": "send:\u0015"
-{{ else -}}
+{{- else }}
     "ctrl-shift-f": "terminal.search",
     "ctrl-shift-c": "terminal.copy",
     "ctrl-shift-v": "terminal.paste",
     "ctrl-v": "terminal.paste_image"
-{{ end -}}
+{{- end }}
   }
 }

@@ -1,0 +1,98 @@
+[
+  {
+    "context": "Editor && mode == full && (vim_mode == normal || vim_mode == visual)",
+    "bindings": {
+      "space a": "agent::ToggleFocus",
+      "space c a": "editor::ToggleCodeActions",
+      "space e": "workspace::ToggleLeftDock",
+      "space f e": "pane::RevealInProjectPanel",
+      "space f f": "file_finder::Toggle",
+      "space f l": ["pane::DeploySearch", { "replace_enabled": false }],
+      "space g s": "git_panel::ToggleFocus",
+      "space s": ["pane::DeploySearch", { "replace_enabled": true }],
+      "space u": "vim::ToggleMarksView",
+      "space y": ["workspace::SendKeystrokes", "\" + y"],
+      "space d": ["workspace::SendKeystrokes", "\" _ d"],
+      "space shift-y": ["workspace::SendKeystrokes", "\" + shift-y"]
+    }
+  },
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "Editor && mode == full && vim_mode == normal",
+    "bindings": {
+      "ctrl-d": ["workspace::SendKeystrokes", "ctrl-d z z"],
+      "ctrl-u": ["workspace::SendKeystrokes", "ctrl-u z z"],
+      "n": ["workspace::SendKeystrokes", "n z z z v"],
+      "shift-n": ["workspace::SendKeystrokes", "shift-n z z z v"],
+      "shift-j": ["workspace::SendKeystrokes", "shift-j z z"],
+      "shift-q": null
+    }
+  },
+  {
+    "context": "Editor && mode == full && vim_mode == visual",
+    "bindings": {
+      "space p": ["workspace::SendKeystrokes", "\" _ d P"],
+      "shift-j": "editor::MoveLineDown",
+      "shift-k": "editor::MoveLineUp"
+    }
+  },
+  {
+    "context": "!Editor && !Terminal",
+    "bindings": {
+      "space a": "agent::ToggleFocus",
+      "space e": "workspace::ToggleLeftDock",
+      "space f f": "file_finder::Toggle",
+      "space g s": "git_panel::ToggleFocus"
+    }
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "space a": "agent::ToggleFocus",
+      "space e": "workspace::ToggleLeftDock",
+      "space f f": "file_finder::Toggle",
+      "space g s": "git_panel::ToggleFocus",
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "i": "project_panel::OpenPermanent",
+      "ctrl-r": "project_panel::UnfoldDirectory"
+    }
+  },
+  {
+    "context": "AgentPanel && !Editor",
+    "bindings": {
+      "space a": "agent::ToggleFocus",
+      "space e": "workspace::ToggleLeftDock",
+      "space f f": "file_finder::Toggle",
+      "space g s": "git_panel::ToggleFocus"
+    }
+  },
+  {
+    "context": "AgentPanel > Editor && VimControl",
+    "bindings": {
+      "space a": "agent::ToggleFocus",
+      "space e": "workspace::ToggleLeftDock",
+      "space f f": "file_finder::Toggle",
+      "space g s": "git_panel::ToggleFocus"
+    }
+  },
+  {
+    "context": "AgentPanel",
+    "bindings": {
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight"
+    }
+  }
+]
