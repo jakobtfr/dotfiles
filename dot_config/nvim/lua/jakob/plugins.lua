@@ -126,21 +126,26 @@ vim.keymap.set("n", "<leader>ws", builtin.lsp_dynamic_workspace_symbols, { desc 
 
 -- Pane navigation (tmux / herdr) ---------------------------------------------
 
--- Inside herdr (not tmux): move between Vim windows, then hand off to herdr at
--- the edge (its Ctrl-h/j/k/l binding forwards the key to Vim).
+-- Inside herdr / herdr-app (not tmux): move between Vim windows, then hand off
+-- at the edge (herdr's Ctrl-h/j/k/l binding forwards the key to Vim).
 local in_herdr = vim.env.HERDR_ENV and not vim.env.TMUX
+local in_herdr_app = vim.env.HC_TERMINAL_ID and not vim.env.TMUX and not vim.env.HERDR_ENV
 local directions = { h = "left", j = "down", k = "up", l = "right" }
 for key, cmd in pairs({ h = "Left", j = "Down", k = "Up", l = "Right" }) do
 	vim.keymap.set("n", "<c-" .. key .. ">", function()
-		if not in_herdr then
+		if not in_herdr and not in_herdr_app then
 			vim.cmd("TmuxNavigate" .. cmd)
 			return
 		end
 		local win = vim.api.nvim_get_current_win()
 		vim.cmd.wincmd(key)
 		if vim.api.nvim_get_current_win() == win then
-			local herdr = vim.env.HERDR_BIN_PATH or "herdr"
-			vim.system({ herdr, "pane", "focus", "--pane", vim.env.HERDR_PANE_ID, "--direction", directions[key] })
+			if in_herdr then
+				local herdr = vim.env.HERDR_BIN_PATH or "herdr"
+				vim.system({ herdr, "pane", "focus", "--pane", vim.env.HERDR_PANE_ID, "--direction", directions[key] })
+			elseif vim.fn.executable("herdr-app") == 1 then
+				vim.system({ "herdr-app", "do", "pane.go", "--direction", directions[key] })
+			end
 		end
 	end, { silent = true })
 end
