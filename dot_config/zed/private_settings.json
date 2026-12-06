@@ -1,4 +1,17 @@
 {
+  "ssh_connections": [
+    {
+      "host": "jakob-pc",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/home/jakob"
+          ]
+        }
+      ]
+    }
+  ],
   "auto_install_extensions": {
     "rose-pine": true
   },
