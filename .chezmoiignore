@@ -12,6 +12,9 @@ packages-arch.txt
 {{ end }}
 
 {{ if ne .chezmoi.os "linux" }}
+.zprofile
+.config/environment.d
+.config/fcitx5
 .config/sway
 .config/i3status-rust
 .local/bin/screenshot

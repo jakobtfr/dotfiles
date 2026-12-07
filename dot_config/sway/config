@@ -157,11 +157,12 @@ exec swayidle -w \
 # Night light (KDE NightColor equivalent). Follows sunrise/sunset for southern Germany.
 exec wlsunset -t 3400 -T 6500 -l 48.5 -L 11.0
 
-# Notifications, GUI privilege prompts, KWallet PAM unlock (org.freedesktop.secrets), clipboard history.
+# Notifications, GUI privilege prompts, KWallet PAM unlock (org.freedesktop.secrets), clipboard history, IME.
 exec mako
 exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 exec /usr/lib/pam_kwallet_init
 exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
+exec fcitx5 -d --replace
 
 include /etc/sway/config.d/*

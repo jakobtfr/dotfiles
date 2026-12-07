@@ -1,0 +1,3 @@
+# Sourced by SDDM's wayland-session (zsh --login) before launching Sway.
+export XMODIFIERS="@im=fcitx"
+export QT_IM_MODULES="wayland;fcitx"
