@@ -147,6 +147,7 @@ for_window [class="Spotify"] move container to workspace M
 bar {
     position top
     status_command i3status-rs
+    tray_output none
 }
 
 exec swayidle -w \
