@@ -3,6 +3,10 @@
   "effortLevel": "high",
   "editorMode": "vim",
   "theme": "dark",
+  "permissions": {
+    "defaultMode": "bypassPermissions"
+  },
+  "skipDangerousModePermissionPrompt": true,
   "attribution": {
     "commit": "",
     "pr": ""

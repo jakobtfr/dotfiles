@@ -38,8 +38,6 @@ rex.bind(P .. "n", "client.tab.next")
 rex.bind(P .. "p", "client.tab.previous")
 rex.bind(P .. ",", "client.tab.rename")
 rex.bind(P .. "shift+x", "client.tab.close")
-rex.bind("shift+cmd+left", "client.tab.move", { direction = "backward" })
-rex.bind("shift+cmd+right", "client.tab.move", { direction = "forward" })
 for i = 1, 9 do
   rex.bind(P .. i, "client.tab.goto", { index = i })
 end

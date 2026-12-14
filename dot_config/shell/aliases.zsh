@@ -1,5 +1,4 @@
 # For a full list of active aliases, run `alias`.
-alias claude="claude --dangerously-skip-permissions"
 alias codex="codex --dangerously-bypass-approvals-and-sandbox"
 
 dotsync() {

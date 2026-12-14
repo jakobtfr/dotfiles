@@ -1,5 +1,6 @@
 # SWAY CONFIG — Linux port of ../aerospace/aerospace.toml
-# Prefix: ctrl-alt-cmd → Ctrl+Alt+Super (same physical bottom-left keys). cmd → Super.
+# Prefix: ctrl-alt-cmd → Ctrl+Alt+Super (same physical bottom-left keys).
+# Single-key macOS-style shortcuts use Mod1 (Alt, physically next to Space on Windows layout).
 
 set $term ghostty
 set $menu fuzzel
@@ -35,23 +36,23 @@ floating_modifier Mod4 normal
 
 # --- main mode ---------------------------------------------------------------
 
-bindsym Mod4+q kill
-bindsym Mod4+space exec $menu
+bindsym Mod1+q kill
+bindsym Mod1+space exec $menu
 bindsym Mod4+Return exec $term
 
 bindsym Ctrl+Mod1+Mod4+f fullscreen
 
-# Screenshots: full screen / region / focused window (Mod4 = Cmd).
-bindsym Mod4+Shift+3 exec ~/.local/bin/screenshot full
-bindsym Mod4+Shift+4 exec ~/.local/bin/screenshot region
-bindsym Mod4+Shift+5 exec ~/.local/bin/screenshot window
+# Screenshots: full screen / region / focused window (Mod1 = Alt, physical Cmd position).
+bindsym Mod1+Shift+3 exec ~/.local/bin/screenshot full
+bindsym Mod1+Shift+4 exec ~/.local/bin/screenshot region
+bindsym Mod1+Shift+5 exec ~/.local/bin/screenshot window
 # Add Ctrl to copy to the clipboard instead of saving.
-bindsym Mod4+Ctrl+Shift+3 exec ~/.local/bin/screenshot full --clip
-bindsym Mod4+Ctrl+Shift+4 exec ~/.local/bin/screenshot region --clip
-bindsym Mod4+Ctrl+Shift+5 exec ~/.local/bin/screenshot window --clip
+bindsym Mod1+Ctrl+Shift+3 exec ~/.local/bin/screenshot full --clip
+bindsym Mod1+Ctrl+Shift+4 exec ~/.local/bin/screenshot region --clip
+bindsym Mod1+Ctrl+Shift+5 exec ~/.local/bin/screenshot window --clip
 
 # Clipboard history (cliphist) picked via fuzzel.
-bindsym Mod4+Shift+v exec cliphist list | fuzzel -d | cliphist decode | wl-copy
+bindsym Mod1+Shift+v exec cliphist list | fuzzel -d | cliphist decode | wl-copy
 
 # Media + volume keys (playerctl, wpctl from wireplumber).
 bindsym --locked XF86AudioPlay        exec playerctl play-pause

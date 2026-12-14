@@ -2,6 +2,7 @@
 README.md
 Brewfile
 packages-arch.txt
+bootstrap-arch.sh
 
 # vim.pack writes this lockfile at runtime (:PackUpdate); let it own it per-machine.
 .config/nvim/nvim-pack-lock.json
@@ -15,6 +16,8 @@ packages-arch.txt
 .zprofile
 .config/environment.d
 .config/fcitx5
+.config/mimeapps.list
+.config/obsidian
 .config/sway
 .config/i3status-rust
 .local/bin/screenshot

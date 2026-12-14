@@ -15,13 +15,12 @@ chezmoi init --apply --source ~/code/dotfiles jakobtfr/dotfiles
 Arch:
 
 ```bash
-sudo pacman -S --needed chezmoi git base-devel
-git clone https://aur.archlinux.org/paru-bin.git /tmp/paru-bin && (cd /tmp/paru-bin && makepkg -si)
-chezmoi init --apply --source ~/code/dotfiles jakobtfr/dotfiles
+bash <(curl -fsSL https://raw.githubusercontent.com/jakobtfr/dotfiles/main/bootstrap-arch.sh)
 ```
 
-This copies the config files into place and installs every program they need. Claude Code and herdr
-are installed by hand.
+This installs `paru`, clones and applies the dotfiles, installs everything in `packages-arch.txt`,
+enables system services, and sets `zsh` as the default shell. Claude Code and herdr are installed
+by hand.
 
 ## Everyday use
 
@@ -30,7 +29,8 @@ are installed by hand.
 
 ## Programs
 
-To add a program, put it in `Brewfile` (macOS) or `packages-arch.txt` (Arch) and run `dotpull`.
+- **macOS:** Add a program to `Brewfile` and run `dotpull` (`brew bundle` runs automatically when `Brewfile` changes).
+- **Arch:** Install packages normally with `paru`, and add anything you want on a fresh machine to `packages-arch.txt`.
 
 Some installers add lines to `~/.zshrc`. `chezmoi diff` shows those edits, and the next `dotpull`
 offers to overwrite them. If a line is needed, move it to `dot_config/shell/env.zsh.tmpl` in this

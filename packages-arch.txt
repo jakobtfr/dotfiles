@@ -1,7 +1,9 @@
-# Arch packages (official repos + AUR). `dotpull` installs anything missing
-# whenever this file changes.
+# Arch packages (official repos + AUR) for setting up a new machine.
+# Install with:
+#   paru -Syu --needed --removemake $(grep -Ev '^\s*(#|$)' ~/code/dotfiles/packages-arch.txt)
 
 # Shell
+zsh
 chezmoi
 zsh-theme-powerlevel10k
 zsh-autosuggestions
@@ -41,6 +43,7 @@ zathura
 zathura-pdf-mupdf
 
 # CLI
+openssh
 github-cli
 ripgrep
 jq
@@ -50,19 +53,29 @@ pnpm
 python
 uv
 rust
+docker
+docker-compose
+bitwarden-cli
 openai-codex
 btop
 
 # Apps
 firefox
+chromium
 ente-auth-bin
 bitwarden
+obsidian
+pdfarranger
 
 # System
 pacman-contrib
 bluez
 bluez-utils
-informant
+tailscale
+ufw
+zram-generator
+snapper
+snap-pac
 
 # Sway
 sway
