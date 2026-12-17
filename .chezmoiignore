@@ -20,5 +20,6 @@ bootstrap-arch.sh
 .config/obsidian
 .config/sway
 .config/i3status-rust
+.config/zathura
 .local/bin/screenshot
 {{ end }}
