@@ -131,17 +131,31 @@ mode passthrough {
 
 # --- window rules (on-window-detected) ---------------------------------------
 # Wayland apps match app_id, XWayland apps match class.
+# `assign` opens windows in the background; `for_window ... focus` switches to them.
 
 assign [app_id="firefox"] workspace B
+for_window [app_id="firefox"] focus
+
 assign [app_id="com.mitchellh.ghostty"] workspace T
+for_window [app_id="com.mitchellh.ghostty"] focus
+
 assign [app_id="obsidian"] workspace N
 assign [class="obsidian"] workspace N
+for_window [app_id="obsidian"] focus
+for_window [class="obsidian"] focus
+
 assign [app_id="org.anki.anki"] workspace L
 assign [class="Anki"] workspace L
+for_window [app_id="org.anki.anki"] focus
+for_window [class="Anki"] focus
+
 assign [app_id="Slack"] workspace C
 assign [class="Slack"] workspace C
+for_window [app_id="Slack"] focus
+for_window [class="Slack"] focus
+
 # Spotify sets its class after mapping, so assign doesn't catch it.
-for_window [class="Spotify"] move container to workspace M
+for_window [class="Spotify"] move container to workspace M, focus
 
 # --- bar / session -----------------------------------------------------------
 
