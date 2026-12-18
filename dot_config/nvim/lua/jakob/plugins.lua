@@ -67,6 +67,9 @@ require("conform").setup({
 		bib = { "tex-fmt" },
 		typescript = { "biome" },
 		javascript = { "biome" },
+		astro = { "prettier" },
+		css = { "biome" },
+		html = { "prettier" },
 	},
 	format_on_save = { lsp_format = "fallback", timeout_ms = 500 },
 })
@@ -116,7 +119,14 @@ end, { desc = "Open parent directory" })
 
 local builtin = require("telescope.builtin")
 require("telescope").setup({
-	pickers = { find_files = { no_ignore = true } },
+	pickers = {
+		find_files = {
+			find_command = { "rg", "--files", "--hidden", "--glob", "!.git" },
+		},
+		live_grep = {
+			additional_args = { "--hidden", "--glob", "!.git" },
+		},
+	},
 })
 vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "find files" })
 vim.keymap.set("n", "<leader>fg", builtin.git_files, { desc = "find git files" })
@@ -167,6 +177,8 @@ local ts_languages = {
 	"bibtex",
 	"html",
 	"latex",
+	"astro",
+	"css",
 }
 if #vim.api.nvim_list_uis() > 0 then
 	require("nvim-treesitter").install(ts_languages)

@@ -14,6 +14,7 @@ vim.lsp.enable({
 	"rust_analyzer",
 	"texlab",
 	"ts_ls",
+	"astro",
 })
 
 -- Mapped unconditionally, mirroring Neovim's built-in gr* LSP defaults.
