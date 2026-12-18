@@ -8,7 +8,7 @@ chezmoi
 zsh-theme-powerlevel10k
 zsh-autosuggestions
 zsh-syntax-highlighting
-atuin
+fzf
 trash-cli
 
 # Editor + terminal + multiplexer

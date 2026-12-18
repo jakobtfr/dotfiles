@@ -5,7 +5,7 @@ brew "chezmoi"
 brew "powerlevel10k"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
-brew "atuin"
+brew "fzf"
 
 # Editor + multiplexer
 brew "neovim"

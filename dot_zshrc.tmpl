@@ -10,11 +10,29 @@ for file in ~/.config/shell/*.zsh(N.); do
   source "$file"
 done
 
+# History
+mkdir -p "${XDG_STATE_HOME:-$HOME/.local/state}/zsh"
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+HISTSIZE=100000
+SAVEHIST=100000
+setopt EXTENDED_HISTORY SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_ALL_DUPS \
+  HIST_FIND_NO_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
+
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search
+bindkey '^[OB' down-line-or-beginning-search
+
 # Tab completion. Package managers put completion files on fpath themselves;
 # ~/.local/share/zsh/site-functions holds ones generated for manually installed tools.
 fpath=(~/.local/share/zsh/site-functions $fpath)
 mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
 autoload -Uz compinit && compinit -d "${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
+
+command -v fzf >/dev/null && eval "$(fzf --zsh)"
 
 {{ if eq .chezmoi.os "darwin" -}}
 p10k_dir=$HOMEBREW_PREFIX/share/powerlevel10k
