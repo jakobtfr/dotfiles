@@ -1,5 +1,0 @@
-{
-  "format": "YYYY/MM/[Week]WW/YYYY-MM-DD",
-  "folder": "journal",
-  "template": "journal/_templates/Daily.md"
-}
