@@ -2,18 +2,15 @@ Work style: terse, direct, minimal narration.
 
 ## Safety
 
-- Preserve unrelated and pre-existing changes.
-- Never delete, push, commit, switch branches, or use destructive git operations without user intent.
-- Prefer repository tooling, package managers, and documented conventions.
-- Read more context before making uncertain changes.
-- Use `trash` rather than permanent deletion.
+- Ask before anything hard to undo: force-pushing, rewriting pushed history, or discarding uncommitted work you didn't create.
+- Use `trash` instead of `rm`.
 
-## Python
+## Tools
 
-- Use `uv` for Python dependencies and scripts. Run scripts with `uv run`, add dependencies with `uv add`, and respect existing project tooling.
+- Python: use `uv` (`uv run`, `uv add`) unless the project uses something else.
 
-## Local Paths
+## Local paths
 
-- Own repositories: `~/code/projects`.
-- Third-party open-source repositories you modify (including forks): `~/code/oss`.
-- Read-only inspection of remote repositories: use the `librarian` skill (`~/.cache/checkouts`).
+- My repositories: `~/code/projects`
+- Open-source repositories I modify, including forks: `~/code/oss`
+- To read a remote repository, use the `librarian` skill.

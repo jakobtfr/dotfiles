@@ -1,9 +1,12 @@
 #!/usr/bin/env bash
-# Link every skill in ~/.agents/skills into ~/.claude/skills (Codex reads ~/.agents/skills directly).
+# Link every skill in ~/.agents/skills into ~/.claude/skills (Codex and Antigravity read ~/.agents/skills directly).
 # Re-runs when the skill list changes: {{ glob (joinPath .chezmoi.sourceDir "dot_agents/skills/*") | join " " }}
 set -euo pipefail
 
 mkdir -p ~/.claude/skills
 for skill in ~/.agents/skills/*/; do
-  ln -sfn "${skill%/}" ~/.claude/skills/
+  dest=~/.claude/skills/$(basename "$skill")
+  # Skip real directories: tools such as rex install their own copy there.
+  if [[ -d $dest && ! -L $dest ]]; then continue; fi
+  ln -sfn "${skill%/}" "$dest"
 done
