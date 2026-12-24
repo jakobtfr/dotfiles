@@ -7,6 +7,8 @@ set $menu fuzzel
 
 input type:keyboard {
     xkb_layout us
+    # Right Alt + a/o/u/s = ä ö ü ß
+    xkb_variant de_se_fi
     xkb_options caps:escape
     # macOS fastest: InitialKeyRepeat 15 (225ms), KeyRepeat 2 (30ms ≈ 33/s)
     repeat_delay 250
